@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScentTrack - Perfume CRM</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for a nicer look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Simple transition for view switching */
+        .view {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <!-- Main Application Container -->
+    <div id="app-container">
+
+        <!-- Login View -->
+        <div id="login-view" class="view min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-md w-full space-y-8">
+                <div>
+                    <h2 class="mt-6 text-center text-3xl font-extrabold text-gray-900">Sign in to ScentTrack</h2>
+                    <p class="mt-2 text-center text-sm text-gray-600">Your personal perfume CRM</p>
+                </div>
+                <form id="login-form" class="mt-8 space-y-6" action="#" method="POST">
+                    <div class="rounded-md shadow-sm -space-y-px">
+                        <div><input id="login-email" type="email" required class="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-t-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" placeholder="Email address"></div>
+                        <div><input id="login-password" type="password" required class="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-b-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" placeholder="Password"></div>
+                    </div>
+                    <div class="flex items-center justify-between text-sm">
+                        <a href="#" id="forgot-password-link" class="font-medium text-indigo-600 hover:text-indigo-500">Forgot your password?</a>
+                    </div>
+                    <div>
+                        <button type="submit" class="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                            Sign in
+                        </button>
+                    </div>
+                </form>
+                <p class="text-center text-sm">Don't have an account? <a href="#" id="show-register-link" class="font-medium text-indigo-600 hover:text-indigo-500">Sign up</a></p>
+            </div>
+        </div>
+
+        <!-- Register View -->
+        <div id="register-view" class="view min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-md w-full space-y-8">
+                <div><h2 class="mt-6 text-center text-3xl font-extrabold text-gray-900">Create an Account</h2></div>
+                <form id="register-form" class="mt-8 space-y-6">
+                    <div class="rounded-md shadow-sm -space-y-px">
+                         <div><input id="register-name" type="text" required class="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-t-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" placeholder="Full Name"></div>
+                        <div><input id="register-email" type="email" required class="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" placeholder="Email address"></div>
+                        <div><input id="register-password" type="password" required class="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-b-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" placeholder="Password"></div>
+                    </div>
+                    <div>
+                        <button type="submit" class="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                            Sign up
+                        </button>
+                    </div>
+                </form>
+                <p class="text-center text-sm">Already have an account? <a href="#" id="show-login-link-from-register" class="font-medium text-indigo-600 hover:text-indigo-500">Sign in</a></p>
+            </div>
+        </div>
+        
+        <!-- Forgot Password View -->
+        <div id="forgot-password-view" class="view min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
+             <div class="max-w-md w-full space-y-8">
+                <div><h2 class="mt-6 text-center text-3xl font-extrabold text-gray-900">Reset Password</h2></div>
+                <form id="forgot-password-form" class="mt-8 space-y-6">
+                    <div class="rounded-md shadow-sm">
+                        <input id="reset-email" type="email" required class="appearance-none rounded-md relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" placeholder="Enter your email address">
+                    </div>
+                    <div>
+                        <button type="submit" class="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                           Send Reset Link
+                        </button>
+                    </div>
+                </form>
+                 <p class="text-center text-sm">Remembered your password? <a href="#" id="show-login-link-from-forgot" class="font-medium text-indigo-600 hover:text-indigo-500">Sign in</a></p>
+            </div>
+        </div>
+
+        <!-- Dashboard View -->
+        <div id="dashboard-view" class="view">
+            <header class="bg-white shadow-md">
+                <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+                    <div class="text-2xl font-bold text-indigo-600">ScentTrack CRM</div>
+                    <div>
+                        <span id="user-greeting" class="text-gray-700 mr-4"></span>
+                        <button id="logout-button" class="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded transition">
+                            Logout
+                        </button>
+                    </div>
+                </nav>
+            </header>
+            <main class="container mx-auto px-6 py-8">
+                <h1 class="text-3xl font-bold text-gray-900 mb-6">Perfume Inventory</h1>
+                
+                <!-- Filters -->
+                <div id="filters" class="mb-6 flex flex-wrap gap-2">
+                    <button data-filter="all" class="filter-btn bg-indigo-600 text-white py-2 px-4 rounded-full text-sm font-semibold">All</button>
+                    <button data-filter="niche" class="filter-btn bg-white text-gray-700 py-2 px-4 rounded-full text-sm font-semibold border">Niche</button>
+                    <button data-filter="designer" class="filter-btn bg-white text-gray-700 py-2 px-4 rounded-full text-sm font-semibold border">Designer</button>
+                    <button data-filter="men" class="filter-btn bg-white text-gray-700 py-2 px-4 rounded-full text-sm font-semibold border">For Men</button>
+                    <button data-filter="women" class="filter-btn bg-white text-gray-700 py-2 px-4 rounded-full text-sm font-semibold border">For Women</button>
+                    <button data-filter="unisex" class="filter-btn bg-white text-gray-700 py-2 px-4 rounded-full text-sm font-semibold border">Unisex</button>
+                </div>
+                
+                <!-- Perfume Grid -->
+                <div id="perfume-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+                    <!-- Perfume cards will be injected here -->
+                </div>
+            </main>
+        </div>
+
+    </div>
+
+    <!-- Link to the JavaScript file -->
+    <script src="CRM1.js"></script>
+</body>
+</html>

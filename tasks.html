@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task List</title>
+    <!-- Tailwind CSS CDN for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Simple style for a smoother experience */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6; /* gray-100 */
+        }
+    </style>
+</head>
+<body class="antialiased text-gray-800">
+
+    <div class="container mx-auto max-w-2xl p-4 sm:p-6 lg:p-8">
+        
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <h1 class="text-3xl sm:text-4xl font-bold text-gray-900">Task List</h1>
+            <p class="text-gray-600 mt-2">Organize your day, one task at a time.</p>
+        </header>
+
+        <!-- Form to add new tasks -->
+        <div class="bg-white p-6 rounded-lg shadow-md mb-8">
+            <h2 class="text-xl font-semibold mb-4">Add New Task</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Name input -->
+                <div>
+                    <label for="name-input" class="block text-sm font-medium text-gray-700">Name</label>
+                    <input type="text" id="name-input" placeholder="e.g., John Doe" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2">
+                </div>
+                <!-- Task input -->
+                <div>
+                    <label for="task-input" class="block text-sm font-medium text-gray-700">Task</label>
+                    <input type="text" id="task-input" placeholder="e.g., Buy milk" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2">
+                </div>
+            </div>
+            <!-- Add task button -->
+            <button id="add-task-btn" class="mt-4 w-full bg-indigo-600 text-white font-semibold py-2 px-4 rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors duration-200">
+                Add Task
+            </button>
+        </div>
+
+        <!-- Task list container -->
+        <div>
+            <h2 class="text-xl font-semibold mb-4">Your Tasks</h2>
+            <div id="task-list" class="space-y-4">
+                <!-- Tasks will be dynamically inserted here -->
+                <p class="text-gray-500 text-center" id="empty-message">No pending tasks. Add one!</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- DOM Element Selection ---
+        // Get references to the HTML elements we need to interact with.
+        const nameInput = document.getElementById('name-input');
+        const taskInput = document.getElementById('task-input');
+        const addTaskBtn = document.getElementById('add-task-btn');
+        const taskList = document.getElementById('task-list');
+        const emptyMessage = document.getElementById('empty-message');
+
+        // --- Application State ---
+        // An array to store all our task objects.
+        // We try to load tasks from localStorage, or start with an empty array.
+        let tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+
+        // --- Functions ---
+
+        /**
+         * Saves the current tasks array to the browser's localStorage.
+         */
+        function saveTasks() {
+            // localStorage can only store strings, so we convert the array to a JSON string.
+            localStorage.setItem('tasks', JSON.stringify(tasks));
+        }
+
+        /**
+         * Renders the tasks from the 'tasks' array to the DOM.
+         */
+        function renderTasks() {
+            // Clear the current list to avoid duplicates on re-render.
+            taskList.innerHTML = '';
+
+            // If there are no tasks, show the empty message.
+            if (tasks.length === 0) {
+                taskList.appendChild(emptyMessage);
+                emptyMessage.style.display = 'block';
+                return;
+            }
+            
+            emptyMessage.style.display = 'none';
+
+            // Loop through each task and create its HTML element.
+            tasks.forEach(task => {
+                // Create the main container for the task item.
+                const taskItem = document.createElement('div');
+                taskItem.className = `p-4 bg-white rounded-lg shadow-md flex items-center justify-between transition-all duration-300 ${task.completed ? 'opacity-50' : 'opacity-100'}`;
+                
+                // Create a container for the task text and name.
+                const textContainer = document.createElement('div');
+                const taskText = document.createElement('p');
+                taskText.className = `font-semibold text-gray-900 ${task.completed ? 'line-through' : ''}`;
+                taskText.textContent = task.text;
+                
+                const taskName = document.createElement('p');
+                taskName.className = `text-sm text-gray-500 ${task.completed ? 'line-through' : ''}`;
+                taskName.textContent = `Assigned to: ${task.name}`;
+
+                textContainer.appendChild(taskText);
+                textContainer.appendChild(taskName);
+
+                // Create a container for the action buttons.
+                const buttonContainer = document.createElement('div');
+                buttonContainer.className = 'flex items-center space-x-2';
+
+                // --- Buttons ---
+                
+                // Complete Button
+                const completeBtn = document.createElement('button');
+                completeBtn.textContent = task.completed ? 'Undo' : '✓';
+                completeBtn.className = `p-2 text-xs font-bold rounded-full transition-colors duration-200 ${task.completed ? 'bg-yellow-400 hover:bg-yellow-500 text-white' : 'bg-green-500 hover:bg-green-600 text-white'}`;
+                completeBtn.title = task.completed ? "Mark as pending" : "Mark as completed";
+                completeBtn.dataset.id = task.id; // Set a data attribute to identify the task
+                completeBtn.classList.add('complete-btn'); // Add a class for event delegation
+
+                // Edit Button
+                const editBtn = document.createElement('button');
+                editBtn.innerHTML = '&#9998;'; // Pencil emoji
+                editBtn.className = 'p-2 text-xs font-bold bg-blue-500 text-white rounded-full hover:bg-blue-600 transition-colors duration-200';
+                editBtn.title = "Edit task";
+                editBtn.dataset.id = task.id;
+                editBtn.classList.add('edit-btn');
+                
+                // Delete Button
+                const deleteBtn = document.createElement('button');
+                deleteBtn.textContent = 'X';
+                deleteBtn.className = 'p-2 text-xs font-bold bg-red-500 text-white rounded-full hover:bg-red-600 transition-colors duration-200';
+                deleteBtn.title = "Delete task";
+                deleteBtn.dataset.id = task.id;
+                deleteBtn.classList.add('delete-btn');
+
+                // Append buttons to their container
+                buttonContainer.appendChild(completeBtn);
+                buttonContainer.appendChild(editBtn);
+                buttonContainer.appendChild(deleteBtn);
+
+                // Append all parts to the main task item
+                taskItem.appendChild(textContainer);
+                taskItem.appendChild(buttonContainer);
+                
+                // Add the fully built task item to the list in the DOM
+                taskList.appendChild(taskItem);
+            });
+        }
+
+        /**
+         * Adds a new task to the list.
+         */
+        function addTask() {
+            // Get the text from the inputs, and trim whitespace.
+            const name = nameInput.value.trim();
+            const text = taskInput.value.trim();
+
+            // Validate that both fields have text.
+            if (name === '' || text === '') {
+                alert('Please complete both the name and task fields.');
+                return;
+            }
+
+            // Create a new task object.
+            const newTask = {
+                id: Date.now(), // Use a timestamp as a unique ID.
+                name: name,
+                text: text,
+                completed: false
+            };
+
+            // Add the new task to our array.
+            tasks.push(newTask);
+
+            // Clear the input fields.
+            nameInput.value = '';
+            taskInput.value = '';
+
+            // Save and re-render the list.
+            saveTasks();
+            renderTasks();
+        }
+
+        /**
+         * Handles all clicks within the task list (for edit, delete, complete).
+         * This uses event delegation, which is more efficient than adding a listener to every button.
+         * @param {Event} e - The click event object.
+         */
+        function handleTaskListClick(e) {
+            const target = e.target;
+            const id = target.dataset.id;
+            
+            if (!id) return; // Exit if the click wasn't on an element with a data-id
+
+            // Handle 'complete' button click
+            if (target.classList.contains('complete-btn')) {
+                const taskIndex = tasks.findIndex(task => task.id == id);
+                if (taskIndex > -1) {
+                    tasks[taskIndex].completed = !tasks[taskIndex].completed;
+                    saveTasks();
+                    renderTasks();
+                }
+            }
+
+            // Handle 'edit' button click
+            if (target.classList.contains('edit-btn')) {
+                const taskToEdit = tasks.find(task => task.id == id);
+                if (taskToEdit) {
+                    const newText = prompt('Enter the new task text:', taskToEdit.text);
+                    const newName = prompt('Enter the new assigned name:', taskToEdit.name);
+
+                    if (newText !== null && newText.trim() !== '' && newName !== null && newName.trim() !== '') {
+                        taskToEdit.text = newText.trim();
+                        taskToEdit.name = newName.trim();
+                        saveTasks();
+                        renderTasks();
+                    }
+                }
+            }
+            
+            // Handle 'delete' button click
+            if (target.classList.contains('delete-btn')) {
+                if (confirm('Are you sure you want to delete this task?')) {
+                    // Filter the array, keeping all tasks EXCEPT the one with the matching id.
+                    tasks = tasks.filter(task => task.id != id);
+                    saveTasks();
+                    renderTasks();
+                }
+            }
+        }
+        
+        // --- Event Listeners ---
+        
+        // Add task when the button is clicked.
+        addTaskBtn.addEventListener('click', addTask);
+        
+        // Add task if the user presses 'Enter' in the task input field.
+        taskInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                addTask();
+            }
+        });
+
+        // Listen for clicks on the entire task list for event delegation.
+        taskList.addEventListener('click', handleTaskListClick);
+        
+        // --- Initial Render ---
+        // Render any tasks that were loaded from localStorage when the page first loads.
+        renderTasks();
+
+    </script>
+</body>
+</html>

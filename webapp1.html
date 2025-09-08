@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Info Hub</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* A simple font for better readability */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white shadow-md sticky top-0 z-10">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-indigo-600">
+                Masta's Tech Info Hub
+            </div>
+            <ul class="hidden md:flex space-x-6">
+                <li><a href="#cpus" class="text-gray-600 hover:text-indigo-600 transition">CPUs</a></li>
+                <li><a href="#gpus" class="text-gray-600 hover:text-indigo-600 transition">GPUs</a></li>
+                <li><a href="#motherboards" class="text-gray-600 hover:text-indigo-600 transition">Motherboards</a></li>
+                <li><a href="#software" class="text-gray-600 hover:text-indigo-600 transition">Software</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-8">
+
+        <!-- Welcome Section -->
+        <section class="text-center mb-12">
+            <h1 class="text-4xl font-bold text-gray-900 mb-2">Welcome to the Tech Info Hub</h1>
+            <p class="text-lg text-gray-600">Your guide to the world of computer hardware and software. Explore components, learn about their functions, and visit the official sites.</p>
+        </section>
+        
+        <!-- Hardware Sections -->
+        
+        <!-- CPUs Section -->
+        <section id="cpus" class="mb-12">
+            <h2 class="text-3xl font-bold border-b-2 border-indigo-500 pb-2 mb-6">Central Processing Units (CPUs)</h2>
+            <div id="cpu-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- CPU items will be dynamically inserted here by webapp1.js -->
+            </div>
+        </section>
+        
+        <!-- GPUs Section -->
+        <section id="gpus" class="mb-12">
+            <h2 class="text-3xl font-bold border-b-2 border-indigo-500 pb-2 mb-6">Graphics Processing Units (GPUs)</h2>
+            <div id="gpu-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- GPU items will be dynamically inserted here by webapp1.js -->
+            </div>
+        </section>
+
+        <!-- Motherboards Section -->
+        <section id="motherboards" class="mb-12">
+            <h2 class="text-3xl font-bold border-b-2 border-indigo-500 pb-2 mb-6">Motherboards</h2>
+            <div id="motherboard-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Motherboard items will be dynamically inserted here by webapp1.js -->
+            </div>
+        </section>
+
+        <!-- Software Section -->
+        <section id="software" class="mb-12">
+            <h2 class="text-3xl font-bold border-b-2 border-indigo-500 pb-2 mb-6">Software</h2>
+            <div id="software-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Software items will be dynamically inserted here by webapp1.js -->
+            </div>
+        </section>
+        
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-6">
+        <div class="container mx-auto text-center">
+            <p>&copy; 2025 Tech Info Hub. All rights reserved.</p>
+            <p class="text-sm text-gray-400 mt-1">An informational project. Not a sales platform.</p>
+        </div>
+    </footer>
+
+    <!-- Link to the JavaScript file -->
+    <script src="webapp1.js"></script>
+</body>
+</html>
